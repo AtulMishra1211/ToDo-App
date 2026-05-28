@@ -13,7 +13,7 @@ export const registerUser = async (req,res,next)=>{
   
   let user = await User.findOne({email});
 
-   if(!user) return next(new ErrorHandler("User Already Exist", 400))
+   if(user) return next(new ErrorHandler("User Already Exist", 400))
 
 
   const hashedPassword = await bcrypt.hash(password, 10);
